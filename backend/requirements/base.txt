@@ -1,0 +1,8 @@
+Django>=5.2
+django-environ
+psycopg[binary]
+pymongo
+redis
+celery
+python-dotenv
+gunicorn

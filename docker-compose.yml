@@ -1,0 +1,95 @@
+services:
+
+  postgres:
+    image: postgres:17
+    container_name: pfms-postgres
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    networks:
+      - pfms-network
+
+  celery:
+    build:
+      context: .
+      dockerfile: docker/django/Dockerfile
+    container_name: pfms-celery
+    command: celery -A config worker -l info
+    env_file:
+      - .env
+    volumes:
+      - ./backend:/app
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - pfms-network
+
+      
+
+  mongodb:
+    image: mongo:8
+    container_name: pfms-mongodb
+    restart: unless-stopped
+
+    volumes:
+      - mongodb_data:/data/db
+
+    networks:
+      - pfms-network
+
+  redis:
+    image: redis:8
+    container_name: pfms-redis
+    restart: unless-stopped
+
+    networks:
+      - pfms-network
+
+
+  django:
+    build:
+      context: .
+      dockerfile: docker/django/Dockerfile
+
+    container_name: pfms-django
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ./backend:/app
+
+    depends_on:
+      - postgres
+      - mongodb
+      - redis
+
+    networks:
+      - pfms-network
+
+volumes:
+
+  postgres_data:
+
+  mongodb_data:
+
+networks:
+
+  pfms-network:
+    driver: bridge
