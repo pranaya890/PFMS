@@ -42,6 +42,18 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     "apps.core.apps.CoreConfig",
+    'apps.users',
+    'apps.authentication',
+    'apps.assets',
+    'apps.categories',
+    'apps.income',
+    'apps.expenses',
+    'apps.transfers',
+    'apps.verification',
+    'apps.dashboard',
+    'apps.reports',
+    'apps.analytics',
+    'apps.audit',
 ]
 
 MIDDLEWARE = [
@@ -136,3 +148,7 @@ CELERY_TASK_SERIALIZER = "json"
 CELERY_RESULT_SERIALIZER = "json"
 
 CELERY_TIMEZONE = TIME_ZONE
+
+
+MONGO_HOST = env("MONGO_HOST")
+MONGO_PORT = env.int("MONGO_PORT")

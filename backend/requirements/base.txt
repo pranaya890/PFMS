@@ -6,3 +6,6 @@ redis
 celery
 python-dotenv
 gunicorn
+djangorestframework
+djangorestframework-simplejwt
+drf-spectacular

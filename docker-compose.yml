@@ -83,6 +83,25 @@ services:
     networks:
       - pfms-network
 
+  nginx:
+    image: nginx:latest
+    container_name: pfms-nginx
+    restart: unless-stopped
+
+    ports:
+      - "80:80"
+
+    volumes:
+      - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./backend/static:/app/static:ro
+      - ./backend/media:/app/media:ro
+
+    depends_on:
+      - django
+
+    networks:
+      - pfms-network
+
 volumes:
 
   postgres_data:
@@ -93,3 +112,4 @@ networks:
 
   pfms-network:
     driver: bridge
+
