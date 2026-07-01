@@ -58,6 +58,7 @@ LOCAL_APPS = [
     "apps.reports.apps.ReportsConfig",
     "apps.analytics.apps.AnalyticsConfig",
     "apps.audit.apps.AuditConfig",
+    "apps.authentication.serializers",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -211,4 +212,10 @@ SIMPLE_JWT = {
     "ROTATE_REFRESH_TOKENS": True,
     "BLACKLIST_AFTER_ROTATION": True,
     "UPDATE_LAST_LOGIN": True,
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "PFMS API",
+    "DESCRIPTION": "Personal Finance Management System API",
+    "VERSION": "1.0.0",
 }
