@@ -9,6 +9,7 @@ click-plugins==1.1.1.2
 click-repl==0.3.0
 Django==6.0.6
 django-environ==0.14.0
+django-filter==26.1
 djangorestframework==3.17.1
 djangorestframework_simplejwt==5.5.1
 dnspython==2.8.0
@@ -38,3 +39,4 @@ uritemplate==4.2.0
 uv==0.11.25
 vine==5.1.0
 wcwidth==0.8.1
+whitenoise==6.12.0

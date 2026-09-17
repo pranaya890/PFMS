@@ -9,3 +9,5 @@ gunicorn
 djangorestframework
 djangorestframework-simplejwt
 drf-spectacular
+django-filter
+whitenoise

@@ -24,7 +24,7 @@ services:
       context: .
       dockerfile: docker/django/Dockerfile
     container_name: pfms-celery
-    command: celery -A config worker -l info
+    command: celery -A config.celery worker -l info
     env_file:
       - .env
     volumes:
@@ -74,6 +74,7 @@ services:
 
     volumes:
       - ./backend:/app
+      - ./frontend/dist:/app/frontend/dist:ro
 
     depends_on:
       - postgres
